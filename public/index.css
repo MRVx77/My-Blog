@@ -1,0 +1,7 @@
+.card {
+  width: 400px; /* make card wider */
+}
+.card-img-top {
+  height: 320px; /* make image taller */
+  object-fit: cover;
+}

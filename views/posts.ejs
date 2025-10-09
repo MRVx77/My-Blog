@@ -1,0 +1,120 @@
+<%- include("partials/header.ejs") %>
+
+<!-- Main Container -->
+<div class="container my-5">
+  <!-- Create Post -->
+  <section id="createPost" class="mb-5">
+    <h2 class="mb-4">Create a New Post</h2>
+    <form
+      id="postForm"
+      action="/posts"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          class="form-control"
+          placeholder="Enter post title"
+          required
+        />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Content</label>
+        <textarea
+          id="content"
+          name="content"
+          class="form-control"
+          rows="4"
+          placeholder="Write your post..."
+          required
+        ></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Add Image</label>
+        <input
+          type="file"
+          id="image"
+          name="image"
+          class="form-control"
+          accept="image/*"
+        />
+      </div>
+      <button type="submit" class="btn btn-primary">Publish</button>
+    </form>
+  </section>
+
+  <!-- Posts Section -->
+  <section id="posts">
+    <h2 class="mb-4">All Posts</h2>
+    <div id="postList" class="row row-col-1 row-col-sm-2 row-cols-md-3 g-3">
+      <% if (!posts || posts.length === 0) { %>
+      <div class="col-12">
+        <div class="alert alert-secondary">
+          No posts yet — create one above.
+        </div>
+      </div>
+      <% } else { %> <% posts.forEach(function(post) { %>
+      <div class="col-md-8">
+        <div class="card shadow-sm">
+          <% if (post.image) { %>
+          <img
+            src="/<%= post.image %>"
+            class="card-img-top"
+            style="height: 275px; object-fit: cover"
+            alt="post image"
+          />
+          <% } else { %>
+          <svg
+            aria-label="Placeholder: Thumbnail"
+            class="bd-placeholder-img card-img-top"
+            width="100%"
+            height="275"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+          >
+            <rect width="100%" height="100%" fill="#55595c"></rect>
+            <text x="50%" y="50%" fill="#eceeef" dy=".3em" text-anchor="middle">
+              Thumbnail
+            </text>
+          </svg>
+          <% } %>
+
+          <div class="card-body">
+            <h5 class="card-title"><%= post.title %></h5>
+            <p class="card-text">
+              <%= post.content.length > 140 ? post.content.substring(0, 140) +
+              '...' : post.content %>
+            </p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="btn-group">
+                <form
+                  method="POST"
+                  action="/posts/<%= post.id %>?_method=DELETE"
+                  onsubmit="return confirm('Delete this post?');"
+                >
+                  <button
+                    type="submit"
+                    class="btn btn-sm btn-outline-secondary"
+                  >
+                    Delete
+                  </button>
+                </form>
+              </div>
+              <small class="text-muted">
+                <%= new Date(post.createdAt).toLocaleString() %>
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% }) %> <% } %>
+    </div>
+  </section>
+</div>
+
+<!-- Footer -->
+<%- include("partials/footer.ejs") %>
